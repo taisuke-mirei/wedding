@@ -97,33 +97,6 @@ html.wait .fade{animation-play-state:paused}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:80px;gap:3px;padding:3px;background:var(--navy)}
 .mem>div{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 
-/* ---- 席次表 ---- */
-.hall{position:relative;background:#EEF0EA;border:1px solid var(--line);padding:20px 12px 14px}
-.high{margin:0 auto 22px;width:66%;height:38px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-size:16px;letter-spacing:.08em;clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.tile{min-height:74px;cursor:pointer;padding:8px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Cormorant Garamond,serif;font-size:24px;font-weight:500;line-height:1;background:#fff;color:var(--navy);border:1px solid #B8BEC4;box-shadow:none}
-.tile .pl{display:block;color:var(--dash)}
-.tile .pl svg{display:block;width:26px;height:29px}
-.tile.on{background:var(--navy);color:#fff}
-.tile.on .pl{color:#fff}
-.tile.me{border:2px solid var(--accent);box-shadow:0 0 0 3px rgba(217,85,58,.25)}
-.tile.me .pl{color:var(--accent)}
-.legend{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:400}
-.legend[hidden]{display:none}
-.legend span{display:inline-block;width:16px;height:16px;border:2px solid var(--accent);background:#fff}
-.doors{margin-top:14px;display:flex;justify-content:space-between;font-size:16px}
-.panel{margin-top:14px;background:#fff;padding:26px 14px 10px;border:1px solid var(--line)}
-.panel.mine{border:2px solid var(--accent)}
-.round{position:relative;width:210px;height:210px;margin:18px auto}
-.round-c{position:absolute;left:55px;top:55px;width:100px;height:100px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px}
-.dot{position:absolute;width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:1px solid var(--dash);background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:Cormorant Garamond,serif;font-weight:500;font-size:18px}
-.dot.me{border:2px solid var(--accent);background:#FBE4DD}
-.rows{border-top:1px solid var(--line-soft)}
-.row{display:flex;align-items:center;min-height:46px;border-bottom:1px solid #E6E8E4}
-.row.me{background:var(--accent-bg);margin:0 -14px;padding:0 14px;font-weight:500}
-.row .no{font-size:16px;color:var(--green-deep);width:64px;flex:none}
-.row .nm{font-size:15px}
-
 /* ---- メニュー ---- */
 .dish{margin-bottom:22px}
 .drinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
@@ -185,22 +158,9 @@ html.wait .fade{animation-play-state:paused}
 <div class="mem" id="memories"></div>
 </div>
 
-<!-- ============ Gate 04 席次表（内容は guests.js） ============ -->
-<div class="card" style="padding-left:12px;padding-right:12px">
-<div class="hd rv"><p class="k">Gate 04</p><h2>Seating</h2><p class="jp">席次表</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
-<p class="c" style="margin:-16px 0 24px;font-size:13px;font-weight:400">スポットをタップすると、お席の詳細が表示されます</p>
-<div class="hall">
-<div class="it c high">High Table ／ 高砂</div>
-<div class="tiles" id="tables"></div>
-<div class="legend" id="legend" hidden><span></span>あなたのテーブル</div>
-<div class="it doors"><span>Entrance ▸</span><span>◂ Exit</span></div>
-</div>
-<div id="seatPanel"></div>
-</div>
-
-<!-- ============ Gate 05 メニュー（内容は content.js） ============ -->
+<!-- ============ Gate 04 メニュー（内容は content.js） ============ -->
 <div class="card c">
-<div class="hd rv"><p class="k">Gate 05</p><h2>Menu</h2><p class="jp">おしながき</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
+<div class="hd rv"><p class="k">Gate 04</p><h2>Menu</h2><p class="jp">おしながき</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div id="menu"></div>
 <svg class="dv" width="96" height="18" aria-hidden="true" style="margin:30px auto 14px"><use href="#dv"></use></svg>
 <p class="gv" style="margin:0;font-size:52px;line-height:1.1">Drink</p>
@@ -211,9 +171,9 @@ html.wait .fade{animation-play-state:paused}
 </div>
 </div>
 
-<!-- ============ Gate 06 個別メッセージ（内容は guests.js） ============ -->
+<!-- ============ Gate 05 個別メッセージ（内容は guests.enc.js を本人のIDで復号） ============ -->
 <div class="pass rv">
-<div class="hd rv" style="margin:0;padding:48px 18px 36px;border-bottom:1px solid var(--line-soft)"><p class="k">Gate 06</p><h2>Message</h2><p class="jp">あなたへのメッセージ</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
+<div class="hd rv" style="margin:0;padding:48px 18px 36px;border-bottom:1px solid var(--line-soft)"><p class="k">Gate 05</p><h2>Message</h2><p class="jp">あなたへのメッセージ</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div class="pt" style="padding:0 0 26px">
 <div style="padding:28px 20px 0">
 <p class="lbl" style="margin:0">Passenger</p>
@@ -241,7 +201,7 @@ html.wait .fade{animation-play-state:paused}
 </div>
 </div>
 
-<script src="guests.js"></script>
+<script src="guests.enc.js"></script>
 <script src="content.js"></script>
 <script>
 (function () {
@@ -252,20 +212,38 @@ html.wait .fade{animation-play-state:paused}
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   };
-  var letter = function (n) { return String.fromCharCode(64 + n); };   // 1 → A
 
-  // ---------- URL の ?id= から本人を特定 ----------
-  var guest = null;
-  try {
-    var id = new URLSearchParams(window.location.search).get('id');
-    if (id && Object.prototype.hasOwnProperty.call(GUESTS, id)) guest = GUESTS[id];
-  } catch (e) {}
-
-  // ---------- Gate 06 個別メッセージ ----------
-  $('passName').textContent = guest ? (guest.pass || guest.name) : 'OUR DEAR GUEST';
-  $('passTable').textContent = guest ? letter(guest.table) : '–';
-  $('passSeat').textContent = guest ? guest.seat : '–';
-  $('passMessage').textContent = guest ? guest.message : COMMON_MESSAGE;
+  // ---------- Gate 05 個別メッセージ：URL の ?id= で本人のデータだけを復号する ----------
+  // 名簿 guests.enc.js には、ゲストごとに暗号化したデータだけが入っている。
+  //   探す鍵  : SHA-256("lookup:" + id) の先頭32文字（どの行が本人かを見つけるため）
+  //   暗号の鍵: PBKDF2-SHA256(id, salt, 100000回) で作る AES-256-GCM の鍵
+  // ID がない・間違っている場合は何も復号できないので、共通メッセージを表示する。
+  var b64 = function (t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var hex = function (buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); };
+  var showGuest = function (g) {
+    $('passName').textContent = g && g.n ? g.n : 'OUR DEAR GUEST';
+    $('passTable').textContent = g && g.g ? g.g : '–';
+    $('passSeat').textContent = g && g.s ? g.s : '–';
+    $('passMessage').textContent = g && g.m ? g.m : COMMON_MESSAGE;
+  };
+  var guestReady = (function () {
+    var id = null;
+    try { id = new URLSearchParams(window.location.search).get('id'); } catch (e) {}
+    id = (id || '').trim().toLowerCase();
+    var enc = new TextEncoder();
+    if (!id || typeof GUESTS_ENC === 'undefined' || !window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return crypto.subtle.digest('SHA-256', enc.encode('lookup:' + id)).then(function (h) {
+      var rec = GUESTS_ENC.records[hex(h).slice(0, 32)];
+      if (!rec) return null;
+      return crypto.subtle.importKey('raw', enc.encode(id), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(rec[0]), iterations: GUESTS_ENC.iterations, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(rec[1]) }, key, b64(rec[2]));
+      }).then(function (plain) { return JSON.parse(new TextDecoder().decode(plain)); });
+    }).catch(function () { return null; });
+  })().then(function (g) { showGuest(g); return g; });
+  showGuest(null);   // 復号が終わるまでの仮表示（文字部分はフォント待ちで隠れている）
 
   // ---------- Gate 02 プロフィール ----------
   $('profilePhotos').innerHTML = PROFILE.map(function (f, i) {
@@ -310,7 +288,7 @@ html.wait .fade{animation-play-state:paused}
     '</div>';
   }).join('');
 
-  // ---------- Gate 05 メニュー ----------
+  // ---------- Gate 04 メニュー ----------
   $('menu').innerHTML = MENU.map(function (m) {
     return '<div class="dish rv"><p class="lbl" style="margin:0;letter-spacing:.06em">' + esc(m.en) + '</p><p class="jm" style="margin:2px 0 0;font-size:16px">' + esc(m.ja) + '</p></div>';
   }).join('');
@@ -318,73 +296,23 @@ html.wait .fade{animation-play-state:paused}
   $('alcohol').innerHTML = drinkList(DRINK_ALCOHOL);
   $('soft').innerHTML = drinkList(DRINK_SOFT);
 
-  // ---------- Gate 04 席次表 ----------
-  var TABLES = 12, SEATS = 8;
-  var SUR = ['山本', '中村', '小林', '加藤', '木村', '林', '清水', '森', '渡辺', '松本', '井上', '斎藤', '山口', '阿部', '池田', '橋本'];
-  var GIV = ['恵', '大輔', '誠', '優子', '亮', '由美', '彩', '翔', '真理', '浩', '咲良', '健二', '久美子', '拓也', '舞'];
-  var seatName = function (t, s) {
-    for (var k in GUESTS) {
-      if (Object.prototype.hasOwnProperty.call(GUESTS, k) && GUESTS[k].table === t && GUESTS[k].seat === s) return GUESTS[k].name;
-    }
-    if (!FILL_EMPTY_SEATS_WITH_DUMMY) return '—';
-    return SUR[(t * 5 + s * 3) % 16] + ' ' + GIV[(t * 7 + s * 2) % 15] + ' 様';
-  };
-
-  var selected = guest ? guest.table : null;   // 最初は本人の卓を開いておく
-  var mine = guest ? guest.table : -1;
-  $('legend').hidden = !guest;
-
-  var renderSeating = function () {
-    var tiles = '';
-    for (var n = 1; n <= TABLES; n++) {
-      var on = selected === n, me = mine === n;
-      tiles += '<button type="button" class="tile' + (on ? ' on' : '') + (me ? ' me' : '') + '" data-table="' + n + '" aria-label="テーブル' + letter(n) + '" aria-pressed="' + on + '">' +
-        '<span class="pl"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#ac" fill="currentColor"></use></svg></span><span>' + letter(n) + '</span></button>';
-    }
-    $('tables').innerHTML = tiles;
-
-    if (selected == null) { $('seatPanel').innerHTML = ''; return; }
-    var isMine = !!guest && selected === guest.table;
-    var dots = '', rows = '';
-    for (var s = 1; s <= SEATS; s++) {
-      var a = (s - 1) * Math.PI / 4;
-      var left = 105 + 86 * Math.sin(a) - 17, top = 105 - 86 * Math.cos(a) - 17;
-      var isMe = isMine && guest.seat === s;
-      dots += '<div class="dot' + (isMe ? ' me' : '') + '" style="left:' + left + 'px;top:' + top + 'px">' + s + '</div>';
-      rows += '<div class="row' + (isMe ? ' me' : '') + '"><span class="it no">Seat ' + s + '</span><span class="jm nm">' + esc(seatName(selected, s)) + '</span></div>';
-    }
-    $('seatPanel').innerHTML =
-      '<div class="panel' + (isMine ? ' mine' : '') + '">' +
-        '<p class="cg c" style="margin:0;font-size:30px;letter-spacing:.18em">Table ' + letter(selected) + '</p>' +
-        (isMine ? '<p class="it c" style="margin:2px 0 0;font-size:18px;color:var(--accent-deep)">Your Table</p>' : '') +
-        '<div class="round"><div class="cg round-c">' + letter(selected) + '</div>' + dots + '</div>' +
-        '<div class="rows">' + rows + '</div>' +
-      '</div>';
-  };
-  $('tables').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('button[data-table]') : null;
-    if (!b) return;
-    selected = Number(b.getAttribute('data-table'));
-    renderSeating();
-  });
-  renderSeating();
-
   // ---------- フォントが揃ってから文字部分を表示する ----------
-  // 画面内の文字と名簿の名前を渡し、必要な字形だけを先に読み込ませる（日本語フォントは分割配信のため）
+  // 本人のメッセージを表示し終えてから、画面内の文字を渡して必要な字形だけを先に読み込ませる（日本語フォントは分割配信のため）
   (function revealWhenFontsReady() {
     var done = false;
     var reveal = function () { if (done) return; done = true; document.documentElement.classList.remove('wait'); };
     setTimeout(reveal, 3000);                       // 回線が遅いときは3秒で打ち切って表示
     if (!document.fonts || !document.fonts.load) { reveal(); return; }
-    var text = $('pg').textContent + SUR.join('') + GIV.join('') + '様—';
-    for (var k in GUESTS) if (Object.prototype.hasOwnProperty.call(GUESTS, k)) text += GUESTS[k].name;
     var fonts = [
       '400 1em "Great Vibes"',
       '300 1em "Cormorant Garamond"', '500 1em "Cormorant Garamond"', 'italic 500 1em "Cormorant Garamond"',
       '400 1em "Zen Old Mincho"',
       '300 1em "Noto Sans JP"', '400 1em "Noto Sans JP"'
     ];
-    Promise.all(fonts.map(function (f) { return document.fonts.load(f, text).catch(function () {}); })).then(reveal, reveal);
+    guestReady.then(function () {
+      var text = $('pg').textContent + '–';
+      return Promise.all(fonts.map(function (f) { return document.fonts.load(f, text).catch(function () {}); }));
+    }).then(reveal, reveal);
   })();
 
   // ---------- 背景：スクロール量に合わせて平面図を上から下まで流す ----------
