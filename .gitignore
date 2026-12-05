@@ -1,0 +1,5 @@
+# 平文の名簿は絶対にコミットしない（暗号化した guests.enc.js だけを入れる）
+private/
+*.xlsx
+*.xls
+*.csv
