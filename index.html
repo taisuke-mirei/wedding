@@ -50,6 +50,10 @@ html.wait .fade{animation-play-state:paused}
 @keyframes taxi{from{top:-4%}to{top:102%}}
 .fade{animation:fadeUp 1.2s ease both}
 @supports (animation-timeline:view()){.rv{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% cover 26%}}
+/* 枠（カード）のフェードイン：枠の高さに関係なく、上端が見えてから380pxスクロールする間に不透明になる */
+@supports (animation-timeline:view()){.rvc{animation:fadeUp linear both;animation-timeline:view();animation-range:cover 0px cover 380px}}
+/* ページ最後の枠は380pxスクロールする前にページが終わるため、枠全体が画面に入った時点で不透明にする */
+@supports (animation-timeline:view()){.rvc.last{animation-range:entry 0% entry 100%}}
 
 /* ---- 背景（空港の平面図・ページ全体でゆっくり流れる） ---- */
 .bgs{position:sticky;top:0;height:0;z-index:0}
@@ -139,27 +143,27 @@ html.wait .fade{animation-play-state:paused}
 </div>
 
 <!-- ============ Gate 01 ご挨拶 ============ -->
-<div class="card c">
+<div class="card rvc c">
 <div class="hd rv"><p class="k">Gate 01</p><h2>Greeting</h2><p class="jp">ご挨拶</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <p class="jm rv" style="margin:0;font-size:16px;line-height:2.5">本日は私たちの結婚式に<br>お越しいただき、<br>誠にありがとうございます。</p>
 <p class="jm rv" style="margin:26px 0 0;font-size:16px;line-height:2.5;text-align:right;letter-spacing:.2em">泰典・美怜</p>
 </div>
 
 <!-- ============ Gate 02 プロフィール（内容は content.js） ============ -->
-<div class="card" style="padding-left:10px;padding-right:10px">
+<div class="card rvc" style="padding-left:10px;padding-right:10px">
 <div class="hd rv"><p class="k">Gate 02</p><h2>Profile</h2><p class="jp">ふたりのプロフィール</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div class="pf-grid" id="profilePhotos"></div>
 <div class="qa"><div class="qa-in"><div class="qa-axis"></div><div id="qaList"></div></div></div>
 </div>
 
 <!-- ============ Gate 03 思い出の写真（内容は content.js） ============ -->
-<div class="card">
+<div class="card rvc">
 <div class="hd rv"><p class="k">Gate 03</p><h2>Memories</h2><p class="jp">ふたりの思い出</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div class="mem" id="memories"></div>
 </div>
 
 <!-- ============ Gate 04 メニュー（内容は content.js） ============ -->
-<div class="card c">
+<div class="card rvc c">
 <div class="hd rv"><p class="k">Gate 04</p><h2>Menu</h2><p class="jp">おしながき</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div id="menu"></div>
 <svg class="dv" width="96" height="18" aria-hidden="true" style="margin:30px auto 14px"><use href="#dv"></use></svg>
@@ -172,7 +176,7 @@ html.wait .fade{animation-play-state:paused}
 </div>
 
 <!-- ============ Gate 05 個別メッセージ（内容は guests.enc.js を本人のIDで復号） ============ -->
-<div class="pass rv">
+<div class="pass rvc">
 <div class="hd rv" style="margin:0;padding:48px 18px 36px;border-bottom:1px solid var(--line-soft)"><p class="k">Gate 05</p><h2>Message</h2><p class="jp">あなたへのメッセージ</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div class="pt" style="padding:0 0 26px">
 <div style="padding:28px 20px 0">
@@ -193,7 +197,7 @@ html.wait .fade{animation-play-state:paused}
 
 <!-- ============ おわりに ============ -->
 <div style="height:120px"></div>
-<div class="card c" style="padding:44px 18px 46px;margin-bottom:40px">
+<div class="card rvc last c" style="padding:44px 18px 46px;margin-bottom:40px">
 <p class="gv" style="margin:0;font-size:56px;line-height:1.1">Thank you</p>
 <p class="it" style="margin:10px 0 0;font-size:18px;letter-spacing:.14em;color:var(--green-deep)">Taisuke &amp; Mirei ・ 2027.01.10</p>
 </div>
