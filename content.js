@@ -31,13 +31,14 @@ const QA = [
 const MEMORY_PHOTOS = ["", "", "", "", "", "", "", "", "", ""];
 
 // ---- コースメニュー（会場のメニューカードより） ----
-// en = 英語の小見出し、ja = 日本語の料理名（全角スペースで区切る。区切りの途中では改行しない）
+// en = 英語の小見出し、ja = 日本語の料理名
+//   全角スペースで区切った単位の途中では改行しない。「\n」を入れた位置では必ず改行する
 const MENU = [
   { en: "Scallop Blanc Manger, Salmon, Salmon Roe, Basil Jelly, Citrus Dressing",
-    ja: "帆立貝のブランマンジェ　サーモン　イクラ　バジルゼリー　シトラスドレッシング" },
+    ja: "帆立貝のブランマンジェ\nサーモン　イクラ　バジルゼリー　シトラスドレッシング" },
   { en: "Clam Royal, Crab, \u201cSHISO\u201d Oil",
     ja: "蛤のロワイヤル　ズワイガニ　紫蘇オイル" },
-  { en: "Homard, Bok Choy, Chinese Ravioli, American Sauce Form",
+  { en: "Homard, Bok Choy, Chinese Ravioli, American Sauce Foam",
     ja: "オマール海老　青梗菜　中華風ラビオリ　アメリケーヌソースフォーム" },
   { en: "\u201cYUZU\u201d Sherbet",
     ja: "柚子　シャーベット" },

@@ -302,7 +302,7 @@ html.wait .fade{animation-play-state:paused}
     return parts.map(function (t) { return '<span class="nw">' + esc(t) + '</span>'; }).join(sep);
   };
   $('menu').innerHTML = MENU.map(function (m) {
-    return '<div class="dish rv"><p class="lbl" style="margin:0;letter-spacing:.06em">' + esc(m.en) + '</p><p class="jm" style="margin:2px 0 0;font-size:16px">' + nowrapParts(m.ja.split('　'), '　') + '</p></div>';
+    return '<div class="dish rv"><p class="lbl" style="margin:0;letter-spacing:.06em">' + esc(m.en) + '</p><p class="jm" style="margin:2px 0 0;font-size:16px">' + m.ja.split('\n').map(function (line) { return nowrapParts(line.split('　'), '　'); }).join('<br>') + '</p></div>';
   }).join('');
   var drinkList = function (list) { return list.map(function (t) { return '<p class="jm">' + nowrapParts(t.split('|'), '<wbr>') + '</p>'; }).join(''); };
   $('alcohol').innerHTML = drinkList(DRINK_ALCOHOL);
