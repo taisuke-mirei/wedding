@@ -106,7 +106,10 @@ html.wait .fade{animation-play-state:paused}
 .drinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
 .drinks .lbl{margin:0 0 10px;font-size:19px;white-space:nowrap}
 .drinks .list{border-left:2px solid var(--green);padding-left:14px}
-.drinks .list p{margin:0;padding:7px 0;font-size:15px}
+.drinks .list p{margin:0;padding:7px 0;font-size:15px;line-height:1.5}
+.drink-note{margin:26px 0 0;font-size:12px;line-height:2;letter-spacing:.06em;white-space:pre-line}
+.dish .lbl{font-size:15px;line-height:1.5}
+.nw{white-space:nowrap}   /* この中では改行しない（料理名・ドリンク名の区切り単位） */
 
 /* ---- 個別メッセージ（搭乗券） ---- */
 .pass{position:relative;margin:0 14px 136px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 30px rgba(40,50,60,.25)}
@@ -173,6 +176,7 @@ html.wait .fade{animation-play-state:paused}
 <div><p class="lbl">Alcohol</p><div class="list" id="alcohol"></div></div>
 <div><p class="lbl">Non-alcoholic</p><div class="list" id="soft"></div></div>
 </div>
+<p class="drink-note" id="drinkNote"></p>
 </div>
 
 <!-- ============ Gate 05 個別メッセージ（内容は guests.enc.js を本人のIDで復号） ============ -->
@@ -293,12 +297,17 @@ html.wait .fade{animation-play-state:paused}
   }).join('');
 
   // ---------- Gate 04 メニュー ----------
+  // 区切った単位ごとに「改行しない」かたまりにし、改行は単位の間（sep）でだけ起きるようにする
+  var nowrapParts = function (parts, sep) {
+    return parts.map(function (t) { return '<span class="nw">' + esc(t) + '</span>'; }).join(sep);
+  };
   $('menu').innerHTML = MENU.map(function (m) {
-    return '<div class="dish rv"><p class="lbl" style="margin:0;letter-spacing:.06em">' + esc(m.en) + '</p><p class="jm" style="margin:2px 0 0;font-size:16px">' + esc(m.ja) + '</p></div>';
+    return '<div class="dish rv"><p class="lbl" style="margin:0;letter-spacing:.06em">' + esc(m.en) + '</p><p class="jm" style="margin:2px 0 0;font-size:16px">' + nowrapParts(m.ja.split('　'), '　') + '</p></div>';
   }).join('');
-  var drinkList = function (list) { return list.map(function (t) { return '<p class="jm">' + esc(t) + '</p>'; }).join(''); };
+  var drinkList = function (list) { return list.map(function (t) { return '<p class="jm">' + nowrapParts(t.split('|'), '<wbr>') + '</p>'; }).join(''); };
   $('alcohol').innerHTML = drinkList(DRINK_ALCOHOL);
   $('soft').innerHTML = drinkList(DRINK_SOFT);
+  $('drinkNote').textContent = DRINK_NOTE;
 
   // ---------- フォントが揃ってから文字部分を表示する ----------
   // 本人のメッセージを表示し終えてから、画面内の文字を渡して必要な字形だけを先に読み込ませる（日本語フォントは分割配信のため）

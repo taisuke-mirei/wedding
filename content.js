@@ -30,17 +30,28 @@ const QA = [
 // ---- 思い出の写真 10枚（枠 1〜10 の順） ----
 const MEMORY_PHOTOS = ["", "", "", "", "", "", "", "", "", ""];
 
-// ---- コースメニュー ----
+// ---- コースメニュー（会場のメニューカードより） ----
+// en = 英語の小見出し、ja = 日本語の料理名（全角スペースで区切る。区切りの途中では改行しない）
 const MENU = [
-  { en: "appetizer",     ja: "グリル野菜のアンティパスト" },
-  { en: "soup",          ja: "トマトとバジルの冷製スープ" },
-  { en: "main dish",     ja: "グリルされた牛フィレとワインソース" },
-  { en: "side dish",     ja: "トリュフ風味のマッシュポテト" },
-  { en: "desserts",      ja: "フルーツタルトとカスタードクリーム" },
-  { en: "wedding cake",  ja: "ウェディングケーキ" },
-  { en: "coffee or tea", ja: "コーヒー又は紅茶" }
+  { en: "Scallop Blanc Manger, Salmon, Salmon Roe, Basil Jelly, Citrus Dressing",
+    ja: "帆立貝のブランマンジェ　サーモン　イクラ　バジルゼリー　シトラスドレッシング" },
+  { en: "Clam Royal, Crab, \u201cSHISO\u201d Oil",
+    ja: "蛤のロワイヤル　ズワイガニ　紫蘇オイル" },
+  { en: "Homard, Bok Choy, Chinese Ravioli, American Sauce Form",
+    ja: "オマール海老　青梗菜　中華風ラビオリ　アメリケーヌソースフォーム" },
+  { en: "\u201cYUZU\u201d Sherbet",
+    ja: "柚子　シャーベット" },
+  { en: "Japanese Beef Fillet, Cucumber Pickles, Radish, Bolognese Red Wine Sauce",
+    ja: "国産牛フィレ肉　胡瓜のピクルス　大根　ボロネーゼ　赤ワインソース" },
+  { en: "Strawberry Mousse, Lychee, Rose Jelly, Rose Sherbet",
+    ja: "ストロベリームース　ライチ　ローズゼリー　ローズシャーベット" },
+  { en: "Maison \u201cKAYSER\u201d Bread, \u201cCALPIS\u201d Butter",
+    ja: "メゾンカイザーブレッド　カルピスバター" }
 ];
 
-// ---- ドリンク ----
-const DRINK_ALCOHOL = ["ビール", "ワイン（赤・白）", "焼酎（麦・芋）", "日本酒", "ウイスキー"];
-const DRINK_SOFT    = ["オレンジジュース", "ジンジャエール", "カルピス", "ウーロン茶"];
+// ---- ドリンク（銘柄ではなく一般的な名称で表示） ----
+// 「|」は、幅が足りないときに改行してよい位置（画面には表示されない）。それ以外の位置では改行しない
+const DRINK_ALCOHOL = ["スパークリング|ワイン", "白ワイン", "赤ワイン", "ビール", "ウイスキー", "麦焼酎", "芋焼酎", "日本酒", "カクテル"];
+const DRINK_SOFT    = ["ウーロン茶", "オレンジジュース", "アップルジュース", "コーラ", "グレープフルーツ|ジュース", "ジンジャーエール", "ノンアルコール|ビール", "ノンアルコール|スパークリング|ワイン"];
+// ドリンク一覧の下に表示する補足
+const DRINK_NOTE = "上記を組み合わせて\n一覧にないドリンクもお作りできます\n（例：ウーロンハイ、カシスオレンジ など）\nお気軽にスタッフへお声がけください";
