@@ -9,8 +9,8 @@ const COMMON_MESSAGE = "本日は私たちの結婚式にお越しいただき�
 
 // ---- プロフィール写真（左：新郎 ／ 右：新婦） ----
 const PROFILE = [
-  { role: "Groom", en: "Taisuke", jp: "泰典", src: "" },
-  { role: "Bride", en: "Mirei",   jp: "美怜", src: "" }
+  { role: "Groom", en: "Taisuke", jp: "泰典", src: "assets/profile-groom.jpg" },
+  { role: "Bride", en: "Mirei",   jp: "美怜", src: "assets/profile-bride.jpg" }
 ];
 
 // ---- 一問一答（groom = 左列・新郎 ／ bride = 右列・新婦） ----
