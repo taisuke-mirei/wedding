@@ -28,7 +28,18 @@ const QA = [
 ];
 
 // ---- 思い出の写真 10枚（枠 1〜10 の順） ----
-const MEMORY_PHOTOS = ["", "", "", "", "", "", "", "", "", ""];
+const MEMORY_PHOTOS = [
+  "assets/memory-01.jpg",
+  "assets/memory-02.jpg",
+  "assets/memory-03.jpg",
+  "assets/memory-04.jpg",
+  "assets/memory-05.jpg",
+  "assets/memory-06.jpg",
+  "assets/memory-07.jpg",
+  "assets/memory-08.jpg",
+  "assets/memory-09.jpg",
+  "assets/memory-10.jpg"
+];
 
 // ---- コースメニュー（会場のメニューカードより） ----
 // en = 英語の小見出し、ja = 日本語の料理名
