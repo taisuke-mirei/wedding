@@ -98,10 +98,10 @@ html.wait .fade{animation-play-state:paused}
 .qa-a p{margin:0;font-size:15px;line-height:1.9}
 
 /* ---- 思い出の写真 ---- */
-/* 思い出の写真：白地に写真を不ぞろいに配置するコラージュ。
-   位置と幅は「全体の幅を100」とした割合で1枚ずつ指定（content.js ではなく index.html の SLOTS）。
-   全体の縦横比を固定しているので、どの画面幅でも同じ配置のまま拡大・縮小される */
-.mem{position:relative;width:100%;aspect-ratio:100/138.3}
+/* 思い出の写真：白地に大小の写真を組み合わせて、隙間なく長方形に収めるコラージュ。
+   位置と幅は「全体の幅を100」とした割合で1枚ずつ指定（index.html の SLOTS）。
+   全体の高さは SLOTS から計算して設定するので、どの画面幅でも同じ配置のまま拡大・縮小される */
+.mem{position:relative;width:100%}
 .mem>div{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center}
 
 /* ---- メニュー ---- */
@@ -283,27 +283,39 @@ html.wait .fade{animation-play-state:paused}
       '</div></div>';
   }).join('');
 
-  // ---------- Gate 03 思い出の写真（コラージュ風の10枠） ----------
+  // ---------- Gate 03 思い出の写真（大小を組み合わせた10枠） ----------
   // x,y = 左上の位置、w = 幅（いずれも全体の幅を100とした値）、r = 縦横比（幅÷高さ。1より大きいと横長）
-  // 隙間はおよそ2。上端や右端をわざとそろえず、右下に余白を残している
-  var H = 138.3;   // 全体の高さ（.mem の aspect-ratio と同じ値）
-  var SLOTS = [
-    { x: 0,    y: 0,     w: 45.5, r: 1.52 },   //  1 横長
-    { x: 48,   y: 4.5,   w: 38,   r: 1.5  },   //  2 横長（少し下げて、上端をずらす）
-    { x: 0,    y: 31.8,  w: 54.4, r: 1.5  },   //  3 大きな横長
-    { x: 56.6, y: 31.8,  w: 43.4, r: 1.5  },   //  4 横長
-    { x: 0,    y: 70,    w: 54.4, r: 1.5  },   //  5 大きな横長
-    { x: 56.6, y: 62.6,  w: 17.4, r: 0.66 },   //  6 小さな縦長
-    { x: 75.9, y: 62.6,  w: 17.4, r: 0.66 },   //  7 小さな縦長
-    { x: 56.6, y: 90.9,  w: 29.3, r: 1.5  },   //  8 小さな横長
-    { x: 0,    y: 108.2, w: 23.2, r: 0.77 },   //  9 縦長
-    { x: 25.1, y: 108.2, w: 29.3, r: 1.5  }    // 10 小さな横長
-  ];
+  // 段ごとに写真の高さをそろえ、左右の端がぴったり合うように幅を計算している（G = 写真どうしの隙間）
+  var G = 2;
+  var SLOTS = (function () {
+    var s = [], y = 0, h;
+    // 1段目：大きな縦長1枚 ＋ 右に横長2枚を縦に重ねる
+    var bigW = 55, bigH = bigW / 0.75, sideW = 100 - bigW - G, sideH = (bigH - G) / 2;
+    s.push({ x: 0, y: y, w: bigW, r: 0.75 });
+    s.push({ x: bigW + G, y: y, w: sideW, r: sideW / sideH });
+    s.push({ x: bigW + G, y: y + sideH + G, w: sideW, r: sideW / sideH });
+    y += bigH + G;
+    // 2段目：16:9の横長2枚を同じ大きさで並べる
+    var w2 = (100 - G) / 2;
+    s.push({ x: 0, y: y, w: w2, r: 16 / 9 }, { x: w2 + G, y: y, w: w2, r: 16 / 9 });
+    y += w2 / (16 / 9) + G;
+    // 3段目：縦長3枚を同じ大きさで並べる
+    var w3 = (100 - 2 * G) / 3;
+    for (var k = 0; k < 3; k++) s.push({ x: k * (w3 + G), y: y, w: w3, r: 0.75 });
+    y += w3 / 0.75 + G;
+    // 4段目：比率の違う横長2枚（4:3 と 3:2）を、高さをそろえて並べる
+    h = (100 - G) / (4 / 3 + 3 / 2);
+    s.push({ x: 0, y: y, w: h * 4 / 3, r: 4 / 3 }, { x: h * 4 / 3 + G, y: y, w: h * 3 / 2, r: 3 / 2 });
+    return s;
+  })();
+  // 全体の高さ（幅100に対する値）。一番下の写真の下端に合わせる
+  var H = Math.max.apply(null, SLOTS.map(function (p) { return p.y + p.w / p.r; }));
+  $('memories').style.aspectRatio = '100 / ' + H.toFixed(3);
   var TINTS = ['#BFE3D0', '#E9E7DC', '#C9CED3', '#F3F2EA', '#A9D6C0', '#DADDD9', '#CFE9DC', '#B8BEC4'];
   $('memories').innerHTML = SLOTS.map(function (p, i) {
     var src = MEMORY_PHOTOS[i];
     // top は親の「高さ」に対する割合なので、y を全体の高さ H で割って換算する
-    return '<div style="left:' + p.x + '%;top:' + (p.y / H * 100).toFixed(3) + '%;width:' + p.w + '%;aspect-ratio:' + p.r + ';background:' + TINTS[i % 8] + '">' +
+    return '<div style="left:' + p.x.toFixed(3) + '%;top:' + (p.y / H * 100).toFixed(3) + '%;width:' + p.w.toFixed(3) + '%;aspect-ratio:' + p.r.toFixed(4) + ';background:' + TINTS[i % 8] + '">' +
       (src ? '<img class="cover" src="' + esc(src) + '" alt="思い出の写真 ' + (i + 1) + '" loading="lazy">'
            : '<span class="it" style="font-size:16px">' + (i + 1) + '</span>') +
     '</div>';
