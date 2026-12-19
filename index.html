@@ -95,7 +95,7 @@ html.wait .fade{animation-play-state:paused}
 .qa-item{position:relative;padding:30px 6px 0}
 .qa-q{display:inline-block;background:var(--card);padding:4px 16px}
 .qa-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
-.qa-a p{margin:0;font-size:15px;line-height:1.9}
+.qa-a p{margin:0;font-size:15px;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}   /* 改行は「|」で指定した位置だけ。入りきらない時だけ途中で折り返す */
 
 /* ---- 思い出の写真 ---- */
 /* 思い出の写真：白地に大小の写真を組み合わせて、隙間なく長方形に収めるコラージュ。
@@ -273,13 +273,16 @@ html.wait .fade{animation-play-state:paused}
     '</div>';
   }).join('');
 
+  // 「|」の位置を改行してよい位置（<wbr>）に置き換える
+  // 区切りごとに「途中で改行しない」かたまりにする（区切りは最長7文字で、一番狭い画面でも1行に収まる）
+  var phrases = function (t) { return t.split('|').map(function (x) { return '<span class="nw">' + esc(x) + '</span>'; }).join('<wbr>'); };
   $('qaList').innerHTML = QA.map(function (q, i) {
     var n = String(i + 1).padStart(2, '0');
     return '<div class="qa-item rv">' +
       '<div class="c"><span class="qa-q"><span class="it" style="font-size:22px;color:var(--green-deep)">' + n + '</span><br><span class="jm" style="font-size:13px;letter-spacing:.3em">' + esc(q.q) + '</span></span></div>' +
       '<div class="qa-a">' +
-        '<p class="jm" style="padding:0 16px 0 0;text-align:right">' + esc(q.groom) + '</p>' +
-        '<p class="jm" style="padding:0 0 0 16px;text-align:left">' + esc(q.bride) + '</p>' +
+        '<p class="jm" style="padding:0 16px 0 0;text-align:right">' + phrases(q.groom) + '</p>' +
+        '<p class="jm" style="padding:0 0 0 16px;text-align:left">' + phrases(q.bride) + '</p>' +
       '</div></div>';
   }).join('');
 
