@@ -172,6 +172,7 @@ html.wait .fade{animation-play-state:paused}
 <div class="card rvc c">
 <div class="hd rv"><p class="k">Gate 04</p><h2>Menu</h2><p class="jp">おしながき</p><svg class="dv" width="96" height="18" aria-hidden="true"><use href="#dv"></use></svg></div>
 <div id="menu"></div>
+<p class="drink-note jm" id="menuNote" style="margin-top:4px"></p>
 <svg class="dv" width="96" height="18" aria-hidden="true" style="margin:30px auto 14px"><use href="#dv"></use></svg>
 <p class="gv" style="margin:0;font-size:52px;line-height:1.1">Drink</p>
 <p class="jm" style="margin:2px 0 22px;font-size:13px;letter-spacing:.34em">お飲み物</p>
@@ -336,6 +337,7 @@ html.wait .fade{animation-play-state:paused}
   $('alcohol').innerHTML = drinkList(DRINK_ALCOHOL);
   $('soft').innerHTML = drinkList(DRINK_SOFT);
   $('drinkNote').textContent = DRINK_NOTE;
+  $('menuNote').textContent = MENU_NOTE;
 
   // ---------- フォントが揃ってから文字部分を表示する ----------
   // 本人のメッセージを表示し終えてから、画面内の文字を渡して必要な字形だけを先に読み込ませる（日本語フォントは分割配信のため）
