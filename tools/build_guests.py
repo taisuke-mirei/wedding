@@ -66,7 +66,7 @@ def main(src, dst):
     idx = {h: i for i, h in enumerate(head)}
     get = lambda r, c: cell_text(r[idx[c]]) if c in idx and idx[c] < len(r) else ""
 
-    records, seen, stats = {}, set(), {"guests": 0, "with_message": 0, "with_seat": 0}
+    records, seen, stats = {}, set(), {"guests": 0, "with_message": 0, "with_seat": 0, "unassigned": 0}
     for n, r in enumerate(rows[1:], start=2):
         if not any(cell_text(c) for c in r):
             continue                                  # 空行は無視
@@ -75,9 +75,13 @@ def main(src, dst):
             sys.exit(f"{n}行目: id「{gid}」が16文字の正しい形式ではありません")
         if gid in seen:
             sys.exit(f"{n}行目: id「{gid}」が重複しています")
-        if not get(r, "name"):
-            sys.exit(f"{n}行目: name が空です")
         seen.add(gid)
+        if not get(r, "name"):
+            # 予備のQRコード用に id だけ先に発行した行。名前が入るまでは暗号化データに入れず、
+            # そのURLを開くと共通メッセージが出る（名前を入れて作り直せば、同じQRコードのまま個別表示になる）
+            print(f"{n}行目: name が空のため未割り当てとして扱います（共通メッセージを表示）")
+            stats["unassigned"] += 1
+            continue
         payload = {"n": get(r, "name"), "g": get(r, "group"), "s": get(r, "seat"), "m": get(r, "remarks")}
         lookup = hashlib.sha256(("lookup:" + gid).encode()).hexdigest()[:32]
         records[lookup] = encrypt(gid, payload)
@@ -90,7 +94,7 @@ def main(src, dst):
           "const GUESTS_ENC = " + json.dumps({"iterations": ITERATIONS, "records": records}, indent=1) + ";\n")
     with open(dst, "w", encoding="utf-8") as f:
         f.write(js)
-    print(f"ゲスト {stats['guests']}人 / メッセージ入力済み {stats['with_message']}人 / 卓・席入力済み {stats['with_seat']}人 → {dst}")
+    print(f"ゲスト {stats['guests']}人 / メッセージ入力済み {stats['with_message']}人 / 卓・席入力済み {stats['with_seat']}人 / 未割り当て {stats['unassigned']}件 → {dst}")
 
 
 if __name__ == "__main__":
